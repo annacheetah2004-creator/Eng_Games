@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Daily routine games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#ffd3a3,#15352f);--hill1:light-dark(#bfe3b4,#1f5044);--hill2:light-dark(#8fcb8b,#28664f);--bg:light-dark(#fffaf2,#0f2621);--card:light-dark(#fff,#1a3a32);--ink:light-dark(#20372a,#f1f6ea);--soft:light-dark(#53695b,#b4cbbd);--line:light-dark(#cfdfc9,#3b6153);--go:light-dark(#20623f,#a5dfa4);--goink:light-dark(#fff,#0f2621);--sun:light-dark(#f58a35,#ffe3b0);--orange:light-dark(#ffe0bf,#5a3a1c);--green:light-dark(#d5efcd,#24583f);--bad:light-dark(#a8320f,#ffb596)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 16px;cursor:pointer;font-weight:700;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.main{background:var(--go);border-color:var(--go);color:var(--goink)}
+button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+.sky{position:relative;height:270px;background:var(--sky);overflow:hidden}
+.sky h1{position:absolute;z-index:2;left:max(5vw,16px);top:30px;font-size:clamp(34px,7vw,52px)}
+.sky p{position:absolute;z-index:2;left:max(5vw,16px);top:92px;max-width:20em}
+.sky svg{position:absolute;bottom:0;left:0;width:100%;height:150px}
+.sky svg.house{left:auto;right:7%;bottom:22px;width:150px;height:126px}
+#sun{position:absolute;width:74px;height:74px;border-radius:50%;background:var(--sun);transition:left .7s,top .7s;transform:translate(-50%,0)}
+.play .sky{height:128px}.play .sky h1,.play .sky p{display:none}
+.play .sky svg{height:58px}.play .sky svg.house{width:70px;height:60px;bottom:6px}.play #sun{width:46px;height:46px}
+main{max-width:860px;margin:auto;padding:24px 16px 56px}
+</style>
+<header class="sky"><h1>My day</h1><p id="sub">Игры на daily routine</p><div id="sun"></div>
+<svg viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C160 5 290 30 430 66S690 20 800 48V150H0Z" fill="var(--hill1)"/><path d="M0 112C180 60 330 128 500 96S720 78 800 104V150H0Z" fill="var(--hill2)"/></svg>
+<svg class="house" viewBox="0 0 150 126" aria-hidden="true"><path d="M96 18h15v30H96z" fill="#a9552b"/><path d="M24 58h102v68H24z" fill="#fff4e0"/><path d="M96 58h30v68H96z" fill="#efd9b8"/><path d="M75 8 142 62H8Z" fill="#dd7136"/><path d="M75 8 142 62H100Z" fill="#bd5826"/><path d="M63 84q12-12 24 0v42H63z" fill="#2c6b48"/><circle cx="82" cy="106" r="2" fill="#ffdc8a"/><path d="M33 74h20v20H33zM99 74h20v20H99z" fill="#ffcf6b"/><path d="M43 74v20M33 84h20M109 74v20M99 84h20" stroke="#a9552b" stroke-width="2"/></svg></header>
+
+<style>
+.tabs{margin-bottom:20px}.tabs button{flex:1}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.menu button{text-align:left;padding:18px;border-color:transparent;background:var(--green);font-weight:500}
+.menu button:nth-child(4n+2),.menu button:nth-child(4n+3){background:var(--orange)}
+.menu h2{font-size:23px;margin-bottom:5px}
+details{margin-top:26px}summary{cursor:pointer;font-weight:800;padding:10px 0}
+.words{columns:2 270px;column-gap:32px}.words div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;break-inside:avoid}.words b{font-weight:800}.words span{text-align:right;color:var(--soft)}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:16px}.top h2{font-size:25px;flex:1}
+.task{color:var(--soft);margin-bottom:18px}
+.big{font:600 clamp(25px,6vw,38px)/1.2 Fredoka,sans-serif;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:30px 16px;margin-bottom:16px}
+.big small{display:block;font:500 16px/1.4 Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.fb{min-height:54px;margin:14px 0;font-weight:700}.fb.no{color:var(--bad)}.fb.yes{color:var(--go)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.bin{min-height:104px;background:var(--orange);border:0;border-radius:10px 10px 28px 28px;display:flex;flex-direction:column;align-items:center;padding:12px 8px;font-size:14px;line-height:1.35}
+.bin b{font:600 21px/1.2 Fredoka,sans-serif;margin-bottom:6px}.bin:nth-child(even){background:var(--green)}.bin span{font-weight:500}
+input{width:100%;min-height:56px;font-size:19px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;margin-bottom:12px}
+.slot{min-height:70px;border:2px dashed var(--line);border-radius:16px;padding:10px;margin-bottom:14px}
+.tile{background:var(--orange);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.grid button{padding:5px 3px;min-height:80px;font-size:clamp(13px,3.3vw,17px);line-height:1.15;border-color:transparent;background:var(--green)}
+.grid button[aria-pressed=true]{background:var(--go)}
+.won{border-radius:14px;background:var(--orange);padding:12px;text-align:center;margin-bottom:7px;line-height:1.35}.won b{display:block;font:600 19px Fredoka,sans-serif}
+.pool button{min-height:44px;padding:6px 12px;background:var(--green);border-color:transparent}
+.day{list-style:none;margin:16px 0;padding:0}.day li{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.day li.now{background:var(--orange);border-radius:12px;padding-inline:10px}.day span{flex:1;font-size:18px;font-weight:700}.day em{font-style:normal;color:var(--bad)}.day button{padding:0;width:44px;min-height:44px;flex:none}
+.odd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.odd button{min-height:110px;font:600 clamp(18px,4.5vw,24px)/1.2 Fredoka,sans-serif;background:var(--green);border-color:transparent}.odd button.hit{background:var(--orange);outline:4px solid var(--sun)}
+</style>
+<main id="app"></main>
+
+<script>{
+/* ===== TOPICS: чтобы добавить новую лексику, допишите сюда ещё один объект того же вида =====
+ words:  [глагол, хвост, перевод, группа, {alt: другой верный глагол, note: пояснение}]
+ groups: ключ → [name, название]; clash — пары групп, которые нельзя показывать вместе
+ verbs:  корзины-глаголы; sorts — любые другие корзины; drill — фразы для he/she; ask — вопросы */
+const TOPICS=[{
+ name:'Daily routine',
+ verbs:['have','take','do','go','get'],
+ groups:{wake:['Waking up','просыпаемся'],ready:['Getting ready','собираемся'],food:['Food','еда'],way:['On the way','дорога'],home:['Housework','дела по дому'],free:['Free time','отдых'],sport:['Sport','спорт'],night:['Night','ночь']},
+ clash:['way+sport','food+home','way+free'],
+ words:[
+  ['wake','up','просыпаться','wake'],['turn','off the alarm','выключать будильник','wake'],['get','up','вставать','wake'],['get','out of bed','вылезать из кровати','wake'],
+  ['take','a shower','принимать душ','ready',{alt:'have',note:'have a shower тоже верно, так говорят в Британии'}],['brush','my teeth','чистить зубы','ready'],['brush','my hair','расчёсываться','ready'],['get','dressed','одеваться','ready'],['get','ready','собираться','ready'],
+  ['have','breakfast','завтракать','food'],['have','lunch','обедать','food'],['pack','my lunch','собирать обед с собой','food'],['cook','dinner','готовить ужин','food'],['have','dinner','ужинать','food'],
+  ['go','to work','идти на работу','way',{alt:'get',note:'get to work тоже бывает: «добираться до работы»'}],['travel','to work','ездить на работу','way'],['take','the bus','ехать на автобусе','way',{alt:'get',note:'get the bus тоже верно'}],['drive','','водить машину','way'],['come','home','приходить домой','way'],
+  ['do','the grocery shopping','покупать продукты','home'],['clean','up','убираться','home'],['do','the dishes','мыть посуду','home'],['take','care of the kids','заботиться о детях','home'],
+  ['scroll','through Instagram','листать Инстаграм','free'],['watch','a series','смотреть сериал','free'],['meet','a friend for a coffee','встречаться с другом за кофе','free'],['play','computer games','играть в компьютерные игры','free'],
+  ['work','out','тренироваться','sport'],['go','to the gym','ходить в зал','sport'],['run','','бегать','sport'],['ride','a bike','кататься на велосипеде','sport'],
+  ['go','to bed','ложиться спать','night'],['sleep','','спать','night']],
+ sorts:[
+  {id:'aux',title:'Do, does, is, are',about:'Чем начать вопрос?',task:'С чего начинается вопрос? Нажмите на корзину.',bins:['do','does','is','are'],cards:[
+   ['… you wake up early?','do'],['… they go to the gym?','do'],['… your kids watch TV?','do'],['… you work out after work?','do'],
+   ['… she go to work?','does'],['… he have breakfast?','does'],['… your wife cook dinner?','does'],['… your friend drive?','does'],
+   ['… she cooking now?','is'],['… he sleeping now?','is'],['… your wife working now?','is'],
+   ['… you sitting at home now?','are'],['… they talking now?','are'],['… you driving now?','are']],
+   why:{do:'I / you / we / they + обычное действие → do',does:'he / she + обычное действие → does',is:'he / she + глагол с -ing → is',are:'you / we / they + глагол с -ing → are'}},
+  {id:'tense',title:'Usually or now?',about:'Обычно или прямо сейчас?',task:'Это обычно или прямо сейчас? Нажмите на корзину.',bins:['usually','now'],cards:[
+   ['every day','usually'],['on Mondays','usually'],['never','usually'],['She goes to work.','usually'],['He takes a shower in the morning.','usually'],['I work out after work.','usually'],['They have dinner at 7.','usually'],
+   ['right now','now'],['at the moment','now'],['She is driving to work.','now'],['He is taking a shower.','now'],["I'm working out.",'now'],['They are having dinner.','now'],['Look! He is running.','now']],
+   why:{usually:'Обычное действие → Present Simple',now:'Прямо сейчас → am / is / are + -ing'}}],
+ drill:[['get','up at 7'],['wake','up early'],['brush','my teeth'],['take','a shower in the morning'],['have','breakfast at home'],['go','to work by bus'],['do','the grocery shopping'],['watch','a series in the evening'],['work','out after work'],['come','home at 6'],['go','to bed at 11'],['meet','a friend for a coffee'],['pack','my lunch'],['cook','dinner']],
+ ask:[ // перевод, плитки по порядку, лишняя плитка
+  ['Когда ты просыпаешься?','when|do|you|wake up','are'],['Во сколько ты встаёшь?','what time|do|you|get up','are'],['Как ты добираешься до работы?','how|do|you|get to work','are'],['Что ты делаешь вечером (обычно)?','what|do|you|do|in the evening','does'],
+  ['Что твоя жена делает вечером (обычно)?','what|does|your wife|do|in the evening','is'],['Ты ешь после работы?','do|you|eat|after work','are'],['Когда она идёт на работу (обычно)?','when|does|she|go to work','is'],['Он тренируется по утрам?','does|he|work out|in the morning','is'],
+  ['Что ты делаешь сейчас?','what|are|you|doing|now','do'],['Что твоя жена делает сейчас?','what|is|your wife|doing|now','does'],['Где ты сидишь?','where|are|you|sitting','do'],['Они сейчас готовят?','are|they|cooking|now','do']]
+}];
+
+/* ===== Движок ===== */
+let T=TOPICS[0],tab=location.hash==='#lesson'?'lesson':'practice';
+const app=document.getElementById('app'),$=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1),join=(v,t)=>t?v+' '+t:v;
+const S=v=>v==='have'?'has':/(s|sh|ch|x|z|o)$/.test(v)?v+'es':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+'s';
+const ING=v=>({get:'getting',run:'running',sit:'sitting',travel:'travelling'})[v]||(/[^e]e$/.test(v)?v.slice(0,-1):v)+'ing';
+const own=(t,p)=>t.replace(/\bmy\b/,{I:'my',he:'his',she:'her',they:'their'}[p]);
+const words=()=>T.words.map(([v,t,ru,g,x={}])=>({v,t,ru,g,...x,en:join(v,t)}));
+const sun=p=>{const s=document.getElementById('sun').style;s.left=10+78*p+'%';s.top=58-46*Math.sin(Math.PI*p)+'%'};
+const say=(ok,h)=>{const f=$('.fb');f.className='fb '+(ok?'yes':'no');f.innerHTML=h};
+
+function menu(){
+ document.body.classList.remove('play');sun(.74);
+ const L={practice:[['verbs','Verb baskets','Have, take, do, go или get?'],...T.sorts.map(s=>[s.id,s.title,s.about]),['drill','I → he / she','Перепишите фразу про другого человека'],['ask','Build a question','Соберите вопрос из плиток'],['conn','Four groups','16 слов, 4 скрытые группы']],
+  lesson:[['day','Build your day','Соберите свой день и расскажите о нём'],['odd','Odd one out','Какое слово лишнее и почему?'],['conn','Four groups','16 слов, 4 скрытые группы']]}[tab];
+ app.innerHTML=(TOPICS.length>1?`<div class="row tabs">${TOPICS.map((t,i)=>`<button data-topic="${i}" aria-pressed="${t===T}">${t.name}</button>`).join('')}</div>`:'')
+ +`<div class="row tabs"><button data-tab="practice" aria-pressed="${tab==='practice'}">Дома</button><button data-tab="lesson" aria-pressed="${tab==='lesson'}">На уроке</button></div>
+ <div class="menu">${L.map(([id,t,d])=>`<button data-game="${id}"><h2>${t}</h2>${d}</button>`).join('')}</div>
+ <details><summary>Все слова темы</summary><div class="words">${words().map(w=>`<div><b>to ${w.en}</b><span>${w.ru}</span></div>`).join('')}</div></details>`;
+ $$('[data-topic]').forEach(b=>b.onclick=()=>{T=TOPICS[b.dataset.topic];menu()});
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;history.replaceState(null,'','#'+tab);menu()});
+ $$('[data-game]').forEach(b=>b.onclick=()=>start(b.dataset.game));
+}
+function frame(title,task,body){
+ document.body.classList.add('play');scrollTo(0,0);
+ app.innerHTML=`<div class="top"><button id="back">← Меню</button><h2>${title}</h2></div><p class="task">${task}</p>${body}`;$('#back').onclick=menu;
+}
+function done(id,n,miss){
+ sun(1);const m=[...new Set(miss)];
+ app.innerHTML=`<div class="big">Well done!<small>С первого раза: ${n-m.length} из ${n}</small></div>${m.length?`<h2>Повторите вслух</h2><div class="words" style="margin:12px 0 22px">${m.map(x=>`<div><b>${esc(x)}</b></div>`).join('')}</div>`:''}<div class="row"><button class="main" id="again">Ещё раз</button><button id="back">Меню</button></div>`;
+ $('#again').onclick=()=>start(id);$('#back').onclick=menu;
+}
+function start(id){
+ if(id==='verbs')return sort(id,'Verb baskets','Какой глагол нужен? Нажмите на корзину.',T.verbs,words().filter(w=>T.verbs.includes(w.v)).map(w=>({q:'… '+w.t,ru:w.ru,a:w.v,alt:w.alt,note:w.note,full:w.en})));
+ const s=T.sorts.find(s=>s.id===id);
+ if(s)return sort(id,s.title,s.task,s.bins,s.cards.map(([q,a])=>({q,a,why:s.why[a],full:q.includes('…')?q.replace('…',cap(a)):q})));
+ ({drill,ask,conn,day,odd})[id]();
+}
+
+function sort(id,title,task,bins,cards){
+ let q=mix(cards),miss=[],n=q.length,ok=0;
+ frame(title,task,`<div class="big" id="card"></div><div class="fb" style="min-height:80px;margin-top:0" aria-live="polite"></div><div class="bins">${bins.map(b=>`<button class="bin" data-b="${b}"><b>${b}</b><span></span></button>`).join('')}</div>`);
+ const show=()=>{sun(ok/n);$('#card').innerHTML=esc(q[0].q)+(q[0].ru?`<small>${q[0].ru}</small>`:'')};show();
+ $$('.bin').forEach(b=>b.onclick=()=>{
+  const c=q.shift(),pick=b.dataset.b;
+  if(pick===c.a||pick===c.alt){ok++;const home=$(`[data-b="${c.a}"] span`);home.innerHTML+=(home.innerHTML?'<br>':'')+esc(c.q.replace('… ',''));say(1,'Верно: '+esc(c.full)+(pick===c.alt?'. '+c.note:''))}
+  else{miss.push(c.full);q.splice(Math.min(3,q.length),0,c);say(0,`Нет. Правильно: <u>${esc(c.full)}</u>${c.why?'<br>'+c.why:''}<br>Карточка ещё вернётся.`)}
+  q.length?show():done(id,n,miss)});
+}
+
+function drill(){
+ const who=mix(['He','She','My wife','They','He','She','They','My wife','He','She']);
+ let q=mix(T.drill).slice(0,10).map(([v,t],i)=>{const w=who[i],p=w==='They'?'they':w==='He'?'he':'she';return{v,t,w,p,a:`${w} ${join(p==='they'?v:S(v),own(t,p))}.`}}),n=q.length,ok=0,miss=[],tries=0;
+ const norm=s=>s.toLowerCase().replace(/[.,!?]/g,'').replace(/o.?clock/,'').trim().split(/\s+/);
+ frame('I → he / she','Напишите всю фразу про другого человека.',`<div class="big" id="card"></div><form><label for="ans">Ваш ответ</label><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="main">Проверить</button></form><div class="fb" aria-live="polite"></div>`);
+ const show=()=>{const c=q[0];tries=0;sun(ok/n);$('#card').innerHTML=`I ${join(c.v,c.t)}.<small>Теперь про: <b>${c.w}</b></small>`;$('#ans').value='';$('#ans').placeholder=c.w+' …'};show();
+ $('form').onsubmit=e=>{e.preventDefault();const c=q[0],g=norm($('#ans').value),a=norm(c.a);if(!g[0])return;
+  if(g.join(' ')===a.join(' ')){ok++;q.shift();q.length?(show(),say(1,'Верно: '+c.a)):done('drill',n,miss);return}
+  miss.push(c.a);
+  if(tries++){q.push(q.shift());show();say(0,`Правильно: <u>${c.a}</u><br>Фраза ещё вернётся.`);return}
+  const k=c.w.split(' ').length;let h='Проверьте слова и порядок.';
+  if(['am','is','are'].includes(g[k]))h='Здесь не нужен am / is / are: это обычное действие.';
+  else if(c.p==='they'&&g[k]===S(c.v))h='They → глагол без -s.';
+  else if(c.p!=='they'&&g[k]!==S(c.v))h=g[k]===c.v?`${c.w} → нужна -s на конце глагола.${['have','do','go'].includes(c.v)?' Вспомните особую форму.':''}`:'Проверьте глагол.';
+  else if(g.includes('my')&&!a.slice(k).includes('my'))h=`My — это «мой». А здесь: ${c.w} → ?`;
+  say(0,h+' Попробуйте ещё раз.')};
+}
+
+function ask(){
+ let q=mix(T.ask).slice(0,8),n=q.length,ok=0,miss=[],tries,tiles,line;
+ const full=c=>cap(c[1].split('|').join(' '))+'?';
+ frame('Build a question','Нажимайте на плитки по порядку. Одна плитка лишняя.',`<div class="big" id="card"></div><div class="row slot" id="line"></div><div class="row" id="pool" style="min-height:100px;align-content:flex-start"></div><button class="main" id="chk">Проверить</button><div class="fb" aria-live="polite"></div>`);
+ const draw=()=>{const b=i=>`<button class="tile" data-i="${i}">${tiles[i]}</button>`;
+  $('#line').innerHTML=line.map(b).join('')+(line.length?'<b>?</b>':'');$('#pool').innerHTML=tiles.map((_,i)=>line.includes(i)?'':b(i)).join('');
+  $$('.tile').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;line=line.includes(i)?line.filter(x=>x!==i):[...line,i];draw()})};
+ const show=()=>{tries=0;line=[];tiles=mix([...q[0][1].split('|'),q[0][2]]);sun(ok/n);$('#card').textContent=q[0][0];draw()};show();
+ $('#chk').onclick=()=>{const c=q[0],g=line.map(i=>tiles[i]);if(!g.length)return;
+  if(g.join('|')===c[1]){ok++;q.shift();q.length?(show(),say(1,'Верно: '+full(c))):done('ask',n,miss);return}
+  miss.push(full(c));
+  if(tries++){q.push(q.shift());show();say(0,`Правильно: <u>${full(c)}</u><br>Вопрос ещё вернётся.`);return}
+  const aux=c[1].split('|').find(x=>['do','does','is','are'].includes(x));
+  say(0,(g.includes(c[2])?`Плитка «${c[2]}» здесь лишняя.`:!g.includes(aux)?'Не хватает do / does / is / are.':g.length<c[1].split('|').length?'Не хватает плитки.':'Порядок: вопросительное слово → do / does / is / are → кто → действие.')+' Попробуйте ещё раз.')};
+}
+
+function conn(){
+ const W=words(),keys=Object.keys(T.groups).filter(g=>W.filter(w=>w.g===g).length>3);let G;
+ do G=mix(keys).slice(0,4);while(T.clash.some(c=>c.split('+').every(k=>G.includes(k))));
+ let left=mix(G.flatMap(g=>mix(W.filter(w=>w.g===g)).slice(0,4))),sel=[],won=[],bad=0;
+ frame('Four groups','Найдите 4 слова, которые подходят друг к другу. Всего 4 группы.',`<div id="won"></div><div class="grid"></div><div class="fb" aria-live="polite"></div><div class="row"><button class="main" id="chk">Проверить</button><button id="mix">Перемешать</button></div>`);
+ const draw=()=>{sun(won.length/4);$('#won').innerHTML=won.map(g=>`<div class="won"><b>${g.n[0]}: ${g.n[1]}</b>${g.w.join(', ')}</div>`).join('');
+  $('.grid').innerHTML=left.map((w,i)=>`<button data-i="${i}" aria-pressed="${sel.includes(w)}">${w.en}</button>`).join('');
+  $$('.grid button').forEach(b=>b.onclick=()=>{const w=left[b.dataset.i];if(sel.includes(w))sel=sel.filter(x=>x!==w);else if(sel.length<4)sel.push(w);draw()})};draw();
+ $('#mix').onclick=()=>{left=mix(left);draw()};
+ $('#chk').onclick=()=>{if(sel.length<4)return say(0,'Выберите 4 слова.');
+  const m=Math.max(...G.map(g=>sel.filter(w=>w.g===g).length));
+  if(m<4){bad++;return say(0,m===3?'Почти! Три слова из одной группы, одно лишнее.':'Пока нет. Попробуйте другую группу.')}
+  won.push({n:T.groups[sel[0].g],w:sel.map(w=>w.en)});left=left.filter(w=>!sel.includes(w));sel=[];draw();say(1,'Верно!');
+  if(!left.length){$('.task').textContent=`Готово! Ошибок: ${bad}. Составьте одно предложение с каждой группой.`;$('.fb').textContent='';$('#mix').hidden=true;$('#chk').textContent='Новая игра';$('#chk').onclick=conn}};
+}
+
+function day(){
+ const W=words();let d=[W[0]],p='I',hide=false,now=-1,open=false;
+ frame('Build your day','Нажимайте на действия в том порядке, в котором они идут у вас. Потом расскажите свой день вслух.',`<div class="row pool"></div><ol class="day"></ol><div class="row"><button data-p="I">I</button><button data-p="he">He</button><button data-p="she">She</button><button id="hide">Спрятать слова</button><button class="main" id="now">What’s happening now?</button><button id="clr">Очистить</button></div><div class="fb" aria-live="polite"></div>`);
+ const draw=()=>{sun(Math.min(1,d.length/12));
+  $('.pool').innerHTML=W.map((w,i)=>d.includes(w)?'':`<button data-i="${i}">${w.en}</button>`).join('');
+  $('.day').innerHTML=d.map((w,i)=>{const c=i===0?'First':i===d.length-1&&i>1?'Finally':['Then','Next','After that'][(i-1)%3],who=p==='I'?'I':p;
+   return `<li class="${i===now?'now':''}"><span>${c}, ${who} ${hide?`… <small>(${w.ru})</small>`:p==='I'?w.en:join(S(w.v).startsWith(w.v)?`${w.v}<em>${S(w.v).slice(w.v.length)}</em>`:`<em>${S(w.v)}</em>`,own(w.t,p))}</span><button data-up="${i}" aria-label="Выше">↑</button><button data-dn="${i}" aria-label="Ниже">↓</button><button data-x="${i}" aria-label="Убрать">×</button></li>`}).join('');
+  $$('[data-p]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===p);b.onclick=()=>{p=b.dataset.p;reset()}});$('#hide').setAttribute('aria-pressed',hide);
+  $$('.pool button').forEach(b=>b.onclick=()=>{d.push(W[b.dataset.i]);reset()});
+  const mv=(i,j)=>{if(j>=0&&j<d.length){[d[i],d[j]]=[d[j],d[i]];reset()}};
+  $$('[data-up]').forEach(b=>b.onclick=()=>mv(+b.dataset.up,b.dataset.up-1));$$('[data-dn]').forEach(b=>b.onclick=()=>mv(+b.dataset.dn,+b.dataset.dn+1));$$('[data-x]').forEach(b=>b.onclick=()=>{d.splice(b.dataset.x,1);reset()})};
+ const reset=()=>{now=-1;open=false;$('.fb').textContent='';$('#now').textContent='What’s happening now?';draw()};draw();
+ $('#hide').onclick=()=>{hide=!hide;draw()};$('#clr').onclick=()=>{d=[];reset()};
+ $('#now').onclick=()=>{if(!d.length)return say(0,'Сначала добавьте действия.');
+  if(!open){let k;do k=Math.random()*d.length|0;while(d.length>1&&k===now);now=k;open=true;draw();$('#now').textContent='Показать ответ';say(1,`Представьте: сейчас выделенный момент дня. ${p==='I'?'What are you doing now?':`What is ${p} doing now?`}`)}
+  else{const w=d[now];open=false;$('#now').textContent='Другой момент';say(1,`${p==='I'?'I am':cap(p)+' is'} ${join(ING(w.v),own(w.t,p))}.`)}};
+}
+
+function odd(){
+ const W=words(),keys=Object.keys(T.groups).filter(g=>W.filter(w=>w.g===g).length>3);let a,b;
+ do [a,b]=mix(keys);while(T.clash.some(c=>c.split('+').includes(a)&&c.split('+').includes(b)));
+ const x=mix(W.filter(w=>w.g===b))[0],L=mix([...mix(W.filter(w=>w.g===a)).slice(0,3),x]);sun(.5);
+ frame('Odd one out','Какое слово лишнее? Объясните почему. Другой ответ тоже годится, если есть причина.',`<div class="odd">${L.map((w,i)=>`<button data-i="${i}" aria-pressed="false">${w.en}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="row"><button class="main" id="rev">Показать ответ</button><button id="nx">Следующие</button></div>`);
+ $$('.odd button').forEach(e=>e.onclick=()=>{$$('.odd button').forEach(o=>o.setAttribute('aria-pressed',o===e));say(1,'Why? It is different because …')});
+ $('#rev').onclick=()=>{$$('.odd button')[L.indexOf(x)].classList.add('hit');say(1,`Один из ответов: ${x.en}. Остальные три: ${T.groups[a][0]} (${T.groups[a][1]}).`)};$('#nx').onclick=odd;
+}
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t!==tab&&['practice','lesson'].includes(t)){tab=t;menu()}});
+menu();
+}</script>
+</body></html>
