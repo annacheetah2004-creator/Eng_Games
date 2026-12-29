@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shameless Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff4f8b,#2a0f1e);--ink:light-dark(#1a0710,#ffe7f0);--card:#fff;--cardink:#111;--black:#111;--acc:#ffe14d;--soft:light-dark(#ffd3e2,#45182f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:-.02em}
+header .tag{font-size:14px;opacity:.85}
+.pill{background:var(--black);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+</style>
+<div class="wrap">
+<header>
+  <div><h1>Shameless Cards</h1><div class="tag">A1–A2 · fill the blank · say it out loud</div></div>
+  <div id="status" class="pill" hidden></div>
+</header>
+
+<style>
+#setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.panel{background:var(--black);color:#fff;border-radius:20px;padding:22px}
+.panel h2{font-size:28px;margin-bottom:6px}
+.panel p{margin:0 0 14px;opacity:.8;font-size:15px}
+.opts{display:grid;gap:8px;margin-bottom:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#222;border-radius:12px;padding:12px;cursor:pointer}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc)}
+.opt b{display:block}.opt span{font-size:14px;opacity:.75}
+.go{background:var(--acc);color:#111;width:100%;font-size:18px}
+#code{width:100%;font:800 28px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px;border-radius:12px;border:0;text-align:center;margin-bottom:12px}
+.err{color:var(--acc);font-weight:700;min-height:1.5em;font-size:15px}
+#len{width:100%;font:600 16px Inter,sans-serif;padding:10px;border-radius:10px;border:0;min-height:44px}
+.over{background:var(--card);color:var(--cardink);border-radius:16px;padding:18px}
+.over h3{font-size:30px;margin-bottom:8px}
+#timer{font-variant-numeric:tabular-nums}
+details{grid-column:1/-1;background:var(--soft);border-radius:20px;padding:16px 22px}
+summary{font-weight:800;font-family:Archivo,sans-serif;font-size:20px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+</style>
+<section id="setup">
+  <div class="panel">
+    <h2>New game</h2>
+    <p>Choose a deck. You get a code — send it to your partner.</p>
+    <div class="opts" id="decks"></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" id="spicy" checked><div><b>Spicy cards 🌶</b><span>18+ hints and double meanings. Off = only mild cards.</span></div></label>
+      <label class="opt"><input type="checkbox" id="rando1" checked><div><b>Rando plays too</b><span>A ghost player puts a random card every round.</span></div></label>
+      <div class="opt" style="cursor:default;flex-direction:column;gap:8px"><div><b>Game length</b><span>Goes into the code, so your partner gets it too.</span></div>
+        <select id="len" aria-label="Game length">
+          <option value="">No limit</option>
+          <optgroup label="Rounds"><option value="R5">5 rounds</option><option value="R10" selected>10 rounds</option><option value="R15">15 rounds</option><option value="R20">20 rounds</option></optgroup>
+          <optgroup label="Points"><option value="W3">First to 3 points</option><option value="W5">First to 5 points</option><option value="W7">First to 7 points</option></optgroup>
+          <optgroup label="Time"><option value="T5">5 minutes</option><option value="T10">10 minutes</option><option value="T15">15 minutes</option><option value="T20">20 minutes</option></optgroup>
+        </select>
+      </div>
+    </div>
+    <button class="go" id="create">Create game</button>
+  </div>
+  <div class="panel">
+    <h2>Join game</h2>
+    <p>Type the code from your partner.</p>
+    <input id="code" maxlength="12" placeholder="PS-1234-R10" autocomplete="off" spellcheck="false" aria-label="Game code">
+    <label class="opt" style="margin-bottom:14px"><input type="checkbox" id="rando2" checked><div><b>Rando plays too</b><span>Turn on if your partner has it on.</span></div></label>
+    <button class="go" id="join">Join</button>
+    <div class="err" id="err"></div>
+  </div>
+  <details>
+    <summary>Правила (для преподавателя)</summary>
+    <ol>
+      <li>Ты нажимаешь <b>New game</b> и выбираешь колоду, ученица вводит твой код в <b>Join game</b>. У вас одинаковая колода, но разные карты на руках: свои карты видит только каждая из вас.</li>
+      <li>Сверху чёрная карточка с пропуском. Номер раунда должен совпадать у обеих, тогда и карточка у вас одна.</li>
+      <li>Каждая выбирает белую карточку и нажимает <b>Play</b>. Потом каждая <b>читает своё предложение вслух целиком</b> и говорит, почему оно лучше: «It's the best because…».</li>
+      <li>Карта партнёра появляется у тебя рубашкой вверх, как только партнёр её сыграл. Когда сыграли обе, переворачиваются все три карты: твоя, партнёра и Rando. Зелёная точка у «Your cards» значит, что партнёр подключён (устройства соединяются напрямую, обычно за 2–5 секунд). Если связи нет, просто читайте карты вслух.</li>
+      <li>Rando (призрачный игрок) кладёт случайную карту. Если выиграл Rando, проиграли обе 😄</li>
+      <li>Победителя выбираете вместе и обе нажимаете на него у себя. Потом <b>Next round</b>.</li>
+      <li>В колоде Daily routine карточки с меткой <b>-s</b> нужно сказать про he/she: «My boss <i>takes</i> a shower…». Кнопка <b>Check</b> показывает правильную форму.</li>
+      <li><b>Swap hand</b> заменяет все карты на руке и стоит 1 очко.</li>
+      <li><b>Game length</b>: без лимита, по количеству раундов, до N очков или по времени. Настройка зашита в код (например, PS-4821-<b>R10</b> — 10 раундов, <b>W5</b> — до 5 очков, <b>T10</b> — 10 минут), поэтому у партнёра она такая же. Когда время вышло, доигрывается текущий раунд, и игра заканчивается. <b>Rematch</b> начинает новую игру с тем же кодом: нажмите его обе.</li>
+    </ol>
+  </details>
+</section>
+
+<style>
+#game[hidden],#setup[hidden]{display:none}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.round{font:900 22px Archivo,sans-serif}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.sc{background:var(--black);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.sc b{color:var(--acc);margin-left:6px}
+.table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:760px){.table{grid-template-columns:minmax(0,1fr)}}
+.prompt{background:var(--black);color:#fff;border-radius:22px;padding:26px 24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.prompt .txt{font:800 clamp(24px,3.6vw,34px)/1.2 Archivo,sans-serif}
+.blank{display:inline-block;min-width:4ch;border-bottom:4px solid #fff}
+.fill{color:var(--acc)}
+.meta{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px;opacity:.85;flex-wrap:wrap}
+.chip{background:var(--acc);color:#111;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.chip.hot{background:#ff2e7e;color:#fff}
+.zone{display:grid;gap:12px;margin-top:16px}
+.say{background:var(--card);color:var(--cardink);border-radius:16px;padding:14px 16px}
+.say small{display:block;font-weight:700;opacity:.6;margin-bottom:4px;font-size:13px}
+.say .s{font-weight:700;font-size:19px;line-height:1.35}
+.say .fix{margin-top:8px;font-size:15px;color:#0a7a3e;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.b1{background:var(--acc);color:#111}.b2{background:var(--black);color:#fff}.b3{background:#fff;color:#111}
+.back{background:var(--black);color:#fff;border-radius:16px;padding:14px 16px;border:2px dashed rgba(255,255,255,.35);background-image:repeating-linear-gradient(45deg,#111 0 10px,#1d1d1d 10px 20px)}
+.back small{display:block;font-weight:700;opacity:.7;margin-bottom:4px;font-size:13px}
+.back .s{font:800 19px Archivo,sans-serif}
+.wait{border-radius:16px;padding:12px 16px;background:rgba(0,0,0,.12);font-weight:600;font-size:15px}
+.flip{animation:flip .55s ease-out both}
+.flip:nth-of-type(3){animation-delay:.15s}
+@keyframes flip{from{transform:perspective(700px) rotateY(90deg);opacity:.2}to{transform:none;opacity:1}}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:6px}
+.dot.on{background:#38e07b}
+</style>
+<section id="game" hidden>
+  <div class="top">
+    <div class="round" id="round"></div>
+    <div class="scores" id="scores"></div>
+  </div>
+  <div class="table">
+    <div>
+      <div class="prompt">
+        <div class="txt" id="ptxt"></div>
+        <div class="meta"><span id="deckname"></span><span id="pchips"></span></div>
+      </div>
+      <div class="zone" id="zone"></div>
+    </div>
+    <div>
+      <style>
+      .handhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+      .handhead h3{font-size:22px}
+      .hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+      .wc{background:var(--card);color:var(--cardink);border-radius:14px;padding:14px 12px;min-height:110px;text-align:left;font:700 16px/1.3 Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:3px solid transparent;transition:transform .12s}
+      .wc:hover{transform:translateY(-3px)}
+      .wc.sel{border-color:var(--black);transform:translateY(-6px);box-shadow:0 8px 0 var(--black)}
+      .wc .k{font-size:12px;opacity:.5;font-weight:600}
+      .hand.locked .wc{opacity:.45;pointer-events:none}
+      .foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+      </style>
+      <div class="handhead"><h3>Your cards</h3><span id="who" style="font-size:14px;opacity:.85"></span></div>
+      <div class="hand" id="hand"></div>
+      <div class="foot">
+        <button class="b2" id="swap">Swap hand (−1 point)</button>
+        <button class="b3" id="quit">Leave game</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';document.head.appendChild(s)"></script>
+<script>
+{
+const DECKS={
+P:{name:"Party",level:"A1–A2",desc:"Everything mixed: absurd, silly and (if you want) spicy.",third:false,
+prompts:["!My mum found ___ in my bed.","On a first date, never talk about ___.","My boss doesn't know about ___.","I can't sleep because of ___.","I love my husband, but I love ___ more.","What's in my bag? ___.","Mum, Dad, meet ___.","What's under my bed? ___.","My new hobby: ___.","The police found ___ in my car.","I'm sorry I'm late. I was with ___.","My dog ate ___.","My secret talent: ___.","What makes me happy? ___.","My grandma's favourite thing: ___.","The best birthday present: ___.","My mother-in-law hates ___.","At the airport they found ___ in my suitcase.","My perfect weekend: ___.","Why am I so tired? ___.","Tonight on TV: ___.","My ex sent me a photo of ___.","I'm on holiday with ___.","What's in my fridge? ___.","My doctor is worried about ___.","I don't want to talk about ___.","Look what I have in my pocket: ___.","The worst thing at a wedding: ___.","New Year's Eve: champagne, salad and ___.","My neighbour is so happy because of ___.","!What's in my search history? ___.","!Breakfast in bed with ___.","!Who is in my shower? ___.","!What's my wife's secret? ___.","My dating profile: I like music, travel and ___.","Why is my husband in the bathroom for two hours? ___.","What's my boss's password? ___.","!My first kiss: ___.","!Date number three: ___.","My new job: ___.","In my next life I want to be ___.","Sorry, I can't come to work. I have ___.","The teacher can't see ___.","!What's in my husband's second phone? ___."],
+answers:["a very angry cat","my grandma's old socks","pizza for breakfast","a dancing banana","three bottles of wine","my mother-in-law","my boss","a small, sad potato","my ex","a fat pigeon","a man in a pink dress","my neighbour's dog","cold pizza","a very loud alarm clock","my old school photos","a big bag of money","my secret Instagram","two hundred cats","a crying man","my mum's cooking","a lot of garlic","a tired horse","Monday morning","a terrible hangover","my first love","fifty bananas","a very long meeting","an old sandwich","my phone at 1%","a very hairy back","Grandpa's false teeth","the cheapest vodka","a man with no shoes","an ugly Christmas sweater","a very small horse","a dead fish","a kebab at 4 a.m.","my empty bank account","a selfie with the police","too much tequila","a dirty toilet","my fake boyfriend","a crazy Russian grandma","a tiny hat","my sad life","my last brain cell","a duck in a bikini","warm beer","my weird cousin","a man who sings in the lift","forty-five unread messages","a goat","the neighbour's Wi-Fi","a lot of tears","my ex's new girlfriend","a very expensive coffee","a big bowl of Olivier salad","a broken heart","a lost tourist","a cat with a moustache","a chair with no instructions","a man in a bear costume","a meeting about nothing","my dentist","a midlife crisis","the last piece of cake","my husband's karaoke","Grandma's dance videos","garlic bread","a wedding with no food","a hamster in a hat","a very angry taxi driver","my mother's opinion","a ten-minute voice message","a lot of cheese","my diet","a very bad tattoo","an alien","a crocodile in the bath","my old phone from 2005","my husband's mother",
+"!a naked neighbour","!a very big banana","!something long and hard","!the wrong bed","!my secret boyfriend","!a hot firefighter","!a very long night","!my dating app match","!pink handcuffs","!a sexy police officer","!the walk of shame","!my ex's underwear","!a man in red underwear","!a wet T-shirt","!a strip club","!my wife's best friend","!two husbands","!a sexy doctor","!a very hot neighbour","!something in my pants","!a very hairy man in a sauna","!a kiss from a stranger","!my husband's secret wife","!a box of condoms","!a very naughty nurse","!a bed for three","!a lot of baby oil","!my boss in a bikini","!a very open relationship","!a sexy pirate","!a hot yoga teacher","!a man with very big hands","!my tiny underwear","!strange noises from the bedroom","!my ex at 2 a.m.","!a naked selfie","!the neighbour's husband","!a very tight dress","!a sexy grandpa","!a lot of whipped cream","!a massage with a happy ending","!a very busy bed","!my lipstick on his shirt"]},
+D:{name:"Daily routine",level:"A1",desc:"Present simple: wake up, take a shower, go to work… but wrong.",third:true,
+prompts:["Every morning I ___.","Before work I always ___.","My boss thinks I'm working, but at 11 a.m. I ___.","On Sunday I never ___.","At 3 a.m. I usually ___.","!My husband doesn't know, but every night I ___.","After a party I always ___.","On Monday morning I ___.","When nobody is at home, I ___.","Every Friday after work I ___.","In the shower I often ___.","At lunch I usually ___.","Before a first date I always ___.","When I'm drunk, I ___.","When I can't sleep, I ___.","On my birthday I ___.","Every evening after dinner I ___.","On holiday I never ___.","When my mum calls, I ___.",
+"3:Every morning my boss ___.","3:My grandma never ___.","3:At 2 a.m. my neighbour ___.","3:My cat usually ___.","3:My ex always ___.","3:On Sunday my husband ___.","3:My teacher sometimes ___.","3:My best friend never ___.","!3:At night my wife ___.","3:Every weekend my dad ___.","3:My mother-in-law always ___."],
+answers:["wake up in the wrong flat","get up at 5 a.m. and cry","take a shower with my cat","brush my teeth with whisky","have breakfast in bed","have pizza for breakfast","go to work in my pyjamas","go to bed at 6 a.m.","wash my face with beer","get dressed in the dark","drink five coffees","read my ex's messages","do yoga on the kitchen table","sleep at work","go to the gym and eat a burger","watch TV with my mother-in-law","brush my cat's teeth","take a selfie in the toilet","have dinner with my ex","sing in the shower","dance in the kitchen","cook pasta at 4 a.m.","call my mum and cry","check my phone for two hours","go back to bed","do absolutely nothing","listen to sad songs","eat cold pizza","go to work by horse","wash the dishes in the shower","take a bath with rubber ducks","brush my hair with a fork","make coffee for the cat","text my ex","go shopping in my pyjamas","sleep in my car","have a beer for breakfast","walk the dog in high heels","go to work with a hangover","do my make-up on the bus","go jogging to the fridge","wear my husband's clothes","read my husband's messages","wake up on the kitchen floor","talk to my plants","have lunch in the toilet","go to bed in my socks","eat breakfast in the shower","wash my hair with juice","get up, look at my life and go back to bed","brush my teeth for one second","watch cat videos at work","have dinner at 1 a.m.","clean the flat for three minutes","sleep under the desk","call my boss \"Mum\"","feed my neighbour's cat","do nothing and feel tired",
+"!clean the flat naked","!wake up next to a stranger","!take a shower with the neighbour","!go to bed with my boss","!have breakfast with a hot firefighter","!dance for my neighbour","!take a very long shower… with a friend","!meet my secret boyfriend","!walk around the flat naked","!send a naked selfie to my boss","!sleep in the wrong bed","!kiss my pillow","!go to a strip club","!wake up in handcuffs","!do yoga naked","!call my ex at 3 a.m.","!have breakfast in bed with two people","!watch the hot neighbour from the window","!take off my clothes in the lift","!dance on the table in my underwear","!go to work without underwear","!sleep in my ex's shirt","!wake up with a very bad tattoo"]}
+};
+const HAND=7,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}}
+function rng(seed){let a=hash(seed)();return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,seed){const a=arr.slice(),r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parse(raw){const t=raw.replace(/\s+/g,"");return{spicy:t.startsWith("!"),third:/^!?3:/.test(t)||raw.replace("!","").startsWith("3:"),text:raw.replace(/^!/,"").replace(/^3:/,"")}}
+
+// third person helper
+const IRR={have:"has",go:"goes",do:"does",be:"is"};
+function s3(v){if(IRR[v])return IRR[v];if(/(s|sh|ch|x|z|o)$/.test(v))return v+"es";if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+"ies";return v+"s"}
+const VERBS=new Set("wake get take brush have go wash drink read do sleep watch sing dance cook call check listen eat make text walk wear talk clean feed feel look cry meet send kiss".split(" "));
+function third(phrase){const w=phrase.split(" ");return w.map((x,i)=>{const bare=x.replace(/[,…]/g,"");const prev=i?w[i-1].replace(/[,…]/g,""):"";if(i===0||((prev==="and"||/,$/.test(w[i-1]))&&VERBS.has(bare)))return x.replace(bare,s3(bare));return x}).join(" ")}
+
+function sentence(prompt,card,fill){const [a,b]=prompt.split("___");let c=card;if(/\?\s*$/.test(a))c=c[0].toUpperCase()+c.slice(1);return esc(a)+'<span class="fill">'+esc(c)+'</span>'+esc(b)}
+
+let S={screen:"setup"};
+function deckFor(code){const d=DECKS[code[0]],sp=code[1]==="S";
+  const ps=d.prompts.map(parse).filter(p=>sp||!p.spicy),as=d.answers.map(parse).filter(p=>sp||!p.spicy);
+  const A=shuffle(as,code+"a");return{d,prompts:shuffle(ps,code+"p"),piles:[0,1,2].map(k=>A.filter((_,i)=>i%3===k))}}
+let D=null;
+function draw(){const pile=D.piles[S.player-1];const c=pile[S.ptr%pile.length];S.ptr++;return c}
+const CODE=/^([PD])([MS])(\d{4})(?:([RWT])(\d{1,2}))?$/;
+function fmt(c){return c.slice(0,2)+"-"+c.slice(2,6)+(c.length>6?"-"+c.slice(6):"")}
+function endOf(code){const m=code.match(CODE);return m&&m[4]?{m:m[4],v:+m[5]}:null}
+function start(code,player,rando){D=deckFor(code);const end=endOf(code);S={screen:"game",code,player,rando,end,r0:1,deadline:end&&end.m==="T"?Date.now()+end.v*60000:0,over:false,timeUp:false,round:1,ptr:0,hand:[],scores:{me:0,them:0,rando:0},sel:null,played:null,randoShown:false,checked:false,swaps:0};for(let i=0;i<HAND;i++)S.hand.push(draw());flipped=0;render();connect()}
+
+// setup
+$("decks").innerHTML=Object.entries(DECKS).map(([k,d],i)=>`<label class="opt"><input type="radio" name="deck" value="${k}" ${i?"":"checked"}><div><b>${esc(d.name)} · ${esc(d.level)}</b><span>${esc(d.desc)}</span></div></label>`).join("");
+$("create").onclick=()=>{const k=document.querySelector("input[name=deck]:checked").value;const code=k+($("spicy").checked?"S":"M")+String(Math.floor(1000+Math.random()*9000))+$("len").value;start(code,1,$("rando1").checked)};
+$("join").onclick=()=>{const t=$("code").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!CODE.test(t)||(endOf(t)&&!endOf(t).v)){$("err").textContent="Code looks like PS-1234 or PS-1234-R10. Check it again.";return}$("err").textContent="";start(t,2,$("rando2").checked)};
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("join").click()});
+
+function prompt(){return D.prompts[(S.round-1)%D.prompts.length]}
+function randoCard(){const p=D.piles[2];return p[(S.round*7)%p.length]}
+
+function render(){
+  $("setup").hidden=S.screen!=="setup";$("game").hidden=S.screen!=="game";$("status").hidden=S.screen!=="game";
+  if(S.screen!=="game")return;
+  const p=prompt();
+  $("status").textContent="Code "+fmt(S.code)+" · Player "+S.player;
+  const e=S.end,rn=S.round-S.r0+1;
+  $("round").innerHTML=esc(e&&e.m==="R"?`Round ${rn} of ${e.v}`:`Round ${rn}`)+(e&&e.m==="W"?` <small style="font-size:15px;opacity:.8">· first to ${e.v}</small>`:"")+(e&&e.m==="T"?` <small style="font-size:17px">· ⏱ <span id="timer">${clock()}</span></small>`:"");
+  $("scores").innerHTML=`<span class="sc">You<b>${S.scores.me}</b></span><span class="sc">Partner<b>${S.scores.them}</b></span>`+(S.rando?`<span class="sc">Rando<b>${S.scores.rando}</b></span>`:"");
+  $("deckname").textContent=D.d.name+" · "+D.d.level;
+  $("pchips").innerHTML=(p.third?'<span class="chip">-s · he/she</span> ':"")+(p.spicy?'<span class="chip hot">🌶</span>':"");
+  const shown=S.played!=null?S.played:(S.sel!=null?S.hand[S.sel]:null);
+  $("ptxt").innerHTML=shown?sentence(p.text,shown.text):esc(p.text.split("___")[0])+'<span class="blank">&nbsp;</span>'+esc(p.text.split("___")[1]);
+  $("who").textContent="Only you can see these";
+  $("hand").className="hand"+(S.played?" locked":"");
+  $("hand").innerHTML=S.hand.map((c,i)=>`<button class="wc${S.sel===i?" sel":""}" data-i="${i}"><span>${esc(c.text)}</span><span class="k">${c.spicy?"🌶 ":""}card ${i+1}</span></button>`).join("");
+  $("swap").disabled=!!S.played||S.scores.me<1;
+  // partner state from the live room
+  const live=link==="on"&&!!partner;
+  const pr=partner&&partner.presence, sameRound=live&&pr.r===S.round;
+  let pCard=sameRound&&typeof pr.c==="string"?pr.c.slice(0,200):null;
+  if(pCard&&S.played)S.seen={r:S.round,c:pCard};
+  const kept=!pCard&&S.played&&S.seen&&S.seen.r===S.round;if(kept)pCard=S.seen.c;
+  const both=!!S.played&&!!pCard;
+  const reveal=live?both:!!S.played;
+  const fl=reveal&&flipped!==S.round;if(reveal)flipped=S.round;
+  $("who").innerHTML=`<span class="dot${live?" on":""}"></span>`+(live?"Partner connected":link==="waiting"?"Waiting for partner…":link==="error"?"No connection — read cards aloud":"Connecting…");
+  let z="";
+  if(S.over){
+    const sc=S.scores,top=Math.max(sc.me,sc.them,S.rando?sc.rando:-1),win=[["me","You win! 🎉"],["them","Your partner wins!"],["rando","Rando wins 😄 You both lose."]].filter(([k])=>sc[k]===top&&(k!=="rando"||S.rando));
+    $("ptxt").textContent="Game over";$("hand").className="hand locked";$("swap").disabled=true;
+    $("zone").innerHTML=`<div class="over"><h3>${esc(win.length===1?win[0][1]:"It's a draw!")}</h3><div>You ${sc.me} · Partner ${sc.them}${S.rando?" · Rando "+sc.rando:""}</div><div class="row" style="margin-top:12px"><button class="b1" id="rematch">Rematch</button><button class="b3" id="quit2">New game</button></div></div>`;
+    push();return;
+  }
+  if(S.timeUp)z+=`<div class="wait">⏰ Time's up! Finish this round — it's the last one.</div>`;
+  if(!S.played){
+    z+=S.sel==null?`<div class="say"><small>Your turn</small><div class="s">Pick the funniest card for this sentence.</div></div>`:`<div class="row"><button class="b1" id="play">Play this card</button></div>`;
+  }else{
+    const fix=p.third?`<div class="fix" ${S.checked?"":"hidden"}>${sentence(p.text,third(S.played.text))}</div>`:"";
+    z+=`<div class="say${fl?" flip":""}"><small>You played — read it out loud!</small><div class="s">${sentence(p.text,S.played.text)}</div>${fix}</div>`;
+    if(p.third&&!S.checked)z+=`<div class="row"><button class="b3" id="check">Check (he/she form)</button></div>`;
+  }
+  // partner card
+  if(live||kept){
+    if(kept)z+=`<div class="say"><small>Partner played</small><div class="s">${sentence(p.text,pCard)}</div></div><div class="wait">Partner is already on the next round.</div>`;
+    else if(!sameRound)z+=`<div class="wait">Partner is on round ${esc((+pr.r||0)-S.r0+1)}. Make your rounds match.</div>`;
+    else if(!pCard)z+=`<div class="wait">Partner is choosing a card…</div>`;
+    else if(!S.played)z+=`<div class="back"><small>Partner played</small><div class="s">Face down — play your card to see it</div></div>`;
+    else z+=`<div class="say${fl?" flip":""}"><small>Partner played</small><div class="s">${sentence(p.text,pCard)}</div></div>`;
+  }else if(S.played&&link==="error"){z+=`<div class="wait">No live connection — your partner reads their card aloud.</div>`}
+  else if(link==="waiting"&&!partner)z+=`<div class="wait">Waiting for your partner to join with code ${esc(fmt(S.code))}…</div>`;
+  // rando
+  if(S.rando&&S.played){
+    if(live){if(both)z+=`<div class="say${fl?" flip":""}"><small>Rando played</small><div class="s">${sentence(p.text,randoCard().text)}</div></div>`}
+    else z+=S.randoShown?`<div class="say"><small>Rando played</small><div class="s">${sentence(p.text,randoCard().text)}</div></div>`:`<div class="row"><button class="b2" id="showr">Show Rando's card</button></div>`;
+  }
+  if(reveal)z+=`<div class="say"><small>Who wins this round? Decide together.</small><div class="row" style="margin-top:6px"><button class="b1" data-w="me">Me</button><button class="b2" data-w="them">Partner</button>${S.rando?'<button class="b2" data-w="rando">Rando</button>':""}<button class="b3" data-w="none">Nobody</button></div></div>`;
+  $("zone").innerHTML=z;
+  push();
+}
+
+// ---- live link: direct connection between the two devices (PeerJS) ----
+let peer=null,conn=null,partner=null,flipped=0,last="",link="off",gameId="",retry=null;
+const PFX="shameless-cards-anna-";
+function connect(){
+  if(S.screen!=="game")return;
+  const id=PFX+S.code.toLowerCase();if(gameId===id&&peer&&!peer.destroyed)return;
+  disconnect();gameId=id;
+  if(typeof Peer!=="function"){link="error";render();return}
+  link="connecting";
+  const me=id+"-p"+S.player,other=id+"-p"+(3-S.player);
+  const p=new Peer(me,{debug:0});peer=p;
+  const tryConn=()=>{clearTimeout(retry);if(peer!==p||conn||p.destroyed)return;if(p.disconnected){p.reconnect();return}attach(p.connect(other,{reliable:true}));retry=setTimeout(tryConn,4000)};
+  p.on("open",()=>{if(peer!==p)return;link="waiting";render();tryConn()});
+  p.on("connection",c=>{if(peer===p)attach(c)});
+  p.on("disconnected",()=>{if(peer===p&&!p.destroyed)setTimeout(()=>{if(peer===p&&!p.destroyed&&p.disconnected)p.reconnect()},2000)});
+  p.on("error",e=>{
+    if(peer!==p)return;
+    if(e.type==="peer-unavailable"){retry=setTimeout(tryConn,4000);return}
+    if(e.type==="unavailable-id"){/* old tab still holds the id */setTimeout(()=>{if(peer===p){gameId="";connect()}},5000);return}
+    if(e.type==="browser-incompatible"){link="error";render();return}
+    retry=setTimeout(()=>{if(peer===p){gameId="";connect()}},6000);
+  });
+  function attach(c){
+    c.on("open",()=>{if(peer!==p)return;if(conn&&conn!==c){try{conn.close()}catch(_){}}conn=c;clearTimeout(retry);link="on";last="";push();render()});
+    c.on("data",d=>{if(peer!==p||conn!==c||!d||typeof d!=="object")return;
+      const v={p:d.p===1||d.p===2?d.p:0,r:+d.r||0,c:typeof d.c==="string"?d.c.slice(0,200):null};
+      if(!v.p||v.p===S.player)return;partner={presence:v};render()});
+    c.on("close",()=>{if(conn===c){conn=null;partner=null;if(peer===p){link="waiting";render();retry=setTimeout(tryConn,2000)}}});
+    c.on("error",()=>{});
+  }
+}
+function push(){
+  if(!conn||!conn.open||S.screen!=="game")return;
+  const d={p:S.player,r:S.round,c:S.played?S.played.text:null};const k=JSON.stringify(d);
+  if(k===last)return;last=k;try{conn.send(d)}catch(_){last=""}
+}
+setInterval(()=>{if(conn&&conn.open){last="";push()}},5000);
+function disconnect(){clearTimeout(retry);try{conn&&conn.close()}catch(_){}try{peer&&peer.destroy()}catch(_){}conn=null;peer=null;partner=null;last="";gameId="";link="off"}
+addEventListener("pagehide",()=>{try{peer&&peer.destroy()}catch(_){}});
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||S.screen!=="game")return;
+  if(t.classList.contains("wc")){S.sel=+t.dataset.i;render();return}
+  if(t.id==="play"){S.played=S.hand[S.sel];S.hand.splice(S.sel,1);S.hand.push(draw());S.sel=null;render();return}
+  if(t.id==="check"){S.checked=true;render();return}
+  if(t.id==="showr"){S.randoShown=true;render();return}
+  if(t.dataset.w){if(t.dataset.w!=="none")S.scores[t.dataset.w]++;S.round++;S.played=null;S.randoShown=false;S.checked=false;checkEnd();render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(t.id==="swap"){if(S.scores.me<1)return;S.scores.me--;S.hand=[];for(let i=0;i<HAND;i++)S.hand.push(draw());S.sel=null;render();return}
+  if(t.id==="rematch"){S.over=false;S.timeUp=false;S.scores={me:0,them:0,rando:0};S.r0=S.round;if(S.end&&S.end.m==="T")S.deadline=Date.now()+S.end.v*60000;render();return}
+  if(t.id==="quit"||t.id==="quit2"){disconnect();S={screen:"setup"};D=null;render();return}
+});
+
+function checkEnd(){const e=S.end;if(!e)return;const done=S.round-S.r0,sc=S.scores;
+  if((e.m==="R"&&done>=e.v)||(e.m==="W"&&Math.max(sc.me,sc.them,sc.rando)>=e.v)||(e.m==="T"&&Date.now()>=S.deadline))S.over=true}
+function clock(){const s=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+setInterval(()=>{if(S.screen!=="game"||!S.end||S.end.m!=="T"||S.over)return;const el=$("timer");if(el)el.textContent=clock();if(!S.timeUp&&Date.now()>=S.deadline){S.timeUp=true;render()}},1000);
+
+// keep the game through a page update
+function boot(d){if(d&&d.screen==="game"&&d.code){D=deckFor(d.code);S=d;flipped=S.round}render();connect()}
+boot({});
+}
+</script>
+</body>
+</html>
